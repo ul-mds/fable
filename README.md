@@ -51,21 +51,21 @@ provided links.
   distributes incoming requests between them. The number of workers can easily be set for the FABLE services in the
   entrypoint command for the Docker container. See the provided Docker Compose files in the different repositories for
   examples.
-  - [**PPRL service**](https://github.com/ul-mds/fable-pprl-service) <img src="https://img.shields.io/github/v/release/ul-mds/fable-pprl-service?cacheSeconds=0&label" style="vertical-align: middle;">:
+  - [**PPRL service**](https://github.com/ul-mds/fable-pprl-service) <img src="https://img.shields.io/github/v/release/ul-mds/fable-pprl-service?cacheSeconds=0&label">:
     This service provides all the functionalities required for a full PPRL pipeline. It divides the pipeline into three
     main steps: preprocessing the records, masking into Bloom filters, and matching the masked records. Therefore, it
     provides one endpoint for each step. The service must be assigned a role according to where it is operated, based on
     the architecture. One role allows the service to expose only the preprocessing and masking endpoints, while the
     other role allows the service to expose only the matching endpoint. For local testing purposes, all endpoints can be
     exposed.
-  - [**Broker service**](https://github.com/ul-mds/fable-broker) <img src="https://img.shields.io/github/v/release/ul-mds/fable-broker?cacheSeconds=0&label" style="vertical-align: middle;">:
+  - [**Broker service**](https://github.com/ul-mds/fable-broker) <img src="https://img.shields.io/github/v/release/ul-mds/fable-broker?cacheSeconds=0&label">:
     The Broker facilitates multi-party PPRL within a trusted third-party environment. It manages match sessions, accepts
     bit vectors from various clients, assigns matching tasks to workers in the background, and delivers results to
     clients once the matching process is complete. It is split into two separate services. One is the web API and the
     other is distributed task queue, which is powered by [Celery](https://docs.celeryq.dev/en/stable/getting-started/introduction.html).
     The web API provides the interface, while the task queue handles intensive tasks such as persisting and matching
     records. The results of matching tasks are stored in a [Neo4j](https://neo4j.com/) graph database.
-  - [**Resolver service**](https://github.com/ul-mds/fable-resolver) <img src="https://img.shields.io/github/v/release/ul-mds/fable-resolver?cacheSeconds=0&label" style="vertical-align: middle;">:
+  - [**Resolver service**](https://github.com/ul-mds/fable-resolver) <img src="https://img.shields.io/github/v/release/ul-mds/fable-resolver?cacheSeconds=0&label">:
     The Resolver is responsible for resolving given pseudonyms to their related personal data by leveraging an MPI
     service. The core idea is to ensure compatibility with various MPI services by defining an interface that an
     MPI-specific adapter needs to implement in order to be compatible with the Resolver. Therefore, it must be
@@ -75,16 +75,16 @@ provided links.
 - **Packages**: Furthermore, there are Python packages that are utilized by the services, but which can also be used by
   analysts. The packages are distributed via [PyPI](https://pypi.org/), which means that they can be installed easily
   and in the same way as any other Python package via `pip`.
-  - [**Client**](https://github.com/ul-mds/fable-client) <img src="https://img.shields.io/github/v/release/ul-mds/fable-client?cacheSeconds=0&label" style="vertical-align: middle;">:
+  - [**Client**](https://github.com/ul-mds/fable-client) <img src="https://img.shields.io/github/v/release/ul-mds/fable-client?cacheSeconds=0&label">:
     The Client package contains HTTP-based clients based on [httpx2](https://pypi.org/project/httpx2/) for communicating
     with the servers provided by the PPRL service, the Broker, and the Resolver. It also contains a command-line
     application that utilizes the library to process CSV files. The HTTP clients for the Broker and the Resolver, in
     particular, expose the main communication interfaces for data analysts.
-  - [**Core**](https://github.com/ul-mds/fable-core) <img src="https://img.shields.io/github/v/release/ul-mds/fable-core?cacheSeconds=0&label" style="vertical-align: middle;">:
+  - [**Core**](https://github.com/ul-mds/fable-core) <img src="https://img.shields.io/github/v/release/ul-mds/fable-core?cacheSeconds=0&label">:
     FABLE's Core package provides several functionalities to perform PPRL based on Bloom filters. It is primarily
     supported by the [bitarray](https://pypi.org/project/bitarray/) package, which implements memory-efficient arrays of
     booleans in Python.
-  - [**Model**](https://github.com/ul-mds/fable-model) <img src="https://img.shields.io/github/v/release/ul-mds/fable-model?cacheSeconds=0&label" style="vertical-align: middle;">:
+  - [**Model**](https://github.com/ul-mds/fable-model) <img src="https://img.shields.io/github/v/release/ul-mds/fable-model?cacheSeconds=0&label">:
     This is a collection of model classes that are used by FABLE's services for validation, serialization, and
     deserialization. This is achieved through the use of [Pydantic](https://pydantic.dev/docs/validation/latest/get-started/).
 
