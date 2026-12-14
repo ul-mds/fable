@@ -1,6 +1,6 @@
 # FABLE: Federated Anonymized Bloom filter Linkage Engine
 
-The <u>F</u>ederated <u>A</u>nonymized <u>B</u>loom filter <u>L</u>inkage <u>E</u>ngine (FABLE) is a lightweight,
+The ***F***ederated ***A***nonymized ***B***loom filter ***L***inkage ***E***ngine (FABLE) is a lightweight,
 standalone framework for multi-party privacy-preserving record linkage (PPRL) based on Bloom filters, with a trusted
 third-party protocol. It enables institutions to identify records that refer to the same person without exchanging
 sensitive identifying data. FABLE integrates person-level data from a Master Patient Index (MPI) to preprocess and mask
